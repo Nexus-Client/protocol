@@ -127,4 +127,8 @@ pub enum ConnectionFailReason {
     MissingStructureData = 148,
     UnsupportedTransport = 149,
     SubClientLoginNotBound = 150,
+    /// A reason code outside the list above. Servers send their own codes (a live capture carries
+    /// `-7`), and an unknown code must not fail the whole Disconnect packet.
+    #[enum_fallback]
+    Other(i32),
 }
